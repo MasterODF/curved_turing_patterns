@@ -1,12 +1,19 @@
+# Project statement
 curved_turing_project-1.pdf
+
+# Jupyter
 .ipynb_checkpoints/
-.aux
-.bbl
-.blg
-.fdb_latexmk
-.fls
-.log
-.synctex(busy)
-.synctex.gz
-.tex
-.log
+
+# LaTeX sources (only the compiled PDF is uploaded)
+*.tex
+references.bib
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.synctex.gz
+*.synctex(busy)
