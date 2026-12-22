@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\title{Theoretical and Numerical Study of \\ Turing Patterns on Curved Surfaces}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+Diffusion usually smooths out differences in concentration. Turing showed that it can also do the opposite: when two reacting species diffuse at sufficiently different rates, a homogeneous state that is stable without diffusion can become unstable and give way to a stationary spatial pattern~\cite{turing1952}. On an infinite plane the unstable wavenumbers form a continuous band, but on a closed surface only a discrete set of modes fits, so the geometry takes part in selecting the pattern.
+
+In this project we ask how the size, shape and growth of a closed surface determine which pattern appears first, and how it then evolves. We first study spheres of different radii, where the linear theory can be solved exactly and compared with simulations. We then deform the sphere into prolate spheroids of the same area to isolate the effect of shape. Finally, we let the sphere grow slowly and follow the transitions between patterns.
+
+\subsection{Model}
+Let $S$ be a closed surface, and let $u$ and $v$ be the concentrations of two chemical species on it. We use the Schnakenberg model~\cite{schnakenberg1979,murray2003}, which in nondimensional form reads
+\begin{align}
+    \frac{\partial u}{\partial t} &= a - u + u^2 v + \Delta_S u, \label{eq:u} \\
+    \frac{\partial v}{\partial t} &= b - u^2 v + d \, \Delta_S v. \label{eq:v}
+\end{align}
+Both species are supplied at constant rates $a, b > 0$, and $u$ is degraded linearly. The autocatalytic term $u^2 v$ produces $u$ and consumes $v$, so $u$ is the activator and $v$ the substrate it depletes. The ratio of the diffusion coefficients of $v$ and $u$ is $d$, and a Turing instability requires $d > 1$. Lengths are measured in units of the distance that $u$ diffuses before it degrades, so the size of $S$ is also a control parameter.
+
+Diffusion along the surface is described by the Laplace-Beltrami operator $\Delta_S$, which generalizes the Laplacian to curved manifolds~\cite{rosenberg1997}. In local coordinates with metric $g_{ij}$ and $g = \det(g_{ij})$,
+\begin{equation}
+    \Delta_S \phi = \frac{1}{\sqrt{g}} \, \partial_i \left( \sqrt{g} \, g^{ij} \partial_j \phi \right), \label{eq:lb}
+\end{equation}
+with summation over repeated indices. On a sphere of growing radius $R(t)$, dilution also adds the terms $-2(\dot{R}/R)\,u$ and $-2(\dot{R}/R)\,v$ to the right-hand sides of~\eqref{eq:u} and~\eqref{eq:v}, respectively~\cite{crampin1999}.
+
+\section{Theoretical Development}
+    \subsection{Planar Turing Theory}
+        Our first task is to study the Schnakenberg system in a flat geometry.
+        \subsubsection{Homogeneous steady state}
+            We begin our analysis by finding the homogeneous and steady state of our model. One simply sets the derivatives to zero in equations~\eqref{eq:u} and~\eqref{eq:v} and solves the associated system
+            \begin{align}
+                0 &= a - u + u^2 v, \\
+                0 &= b - u^2 v,
+            \end{align}
+            which yields
+            \begin{equation}
+                (u_{st}, v_{st}) = \left( a+b, \, \frac{b}{(a+b)^2} \right). \label{eq:steady}
+            \end{equation}
+        \subsubsection{Linear stability}
+            Consider a small perturbation of the steady state, $u = u_{st} + u_p$ and $v = v_{st} + v_p$, and let
+            \begin{equation}
+                \vec{\chi} = \begin{pmatrix} u_p \\ v_p \end{pmatrix}.
+            \end{equation}
+            After a bit of algebra, and ignoring higher-order powers, the evolution equations of the linear perturbations are
+            \begin{align}
+                \frac{\partial u_p}{\partial t} &= \frac{b-a}{a+b} \, u_p + (a+b)^2 \, v_p + \Delta_S u_p, \\
+                \frac{\partial v_p}{\partial t} &= -\frac{2b}{a+b} \, u_p - (a+b)^2 \, v_p + d \, \Delta_S v_p.
+            \end{align}
+            Because we are in a flat space, the Laplace-Beltrami operator is simply the flat Laplacian, and hence we are able to find the dispersion relation by plugging in the solution $\vec{\chi}(\vec{x}, t) = \vec{\chi}_0 \, e^{\sigma(k) t} e^{i \vec{k} \cdot \vec{x}}$. This yields the eigenvalue problem
+            \begin{equation}
+                \begin{pmatrix}
+                    \dfrac{b-a}{a+b} - k^2 & (a+b)^2 \\[2ex]
+                    -\dfrac{2b}{a+b} & -(a+b)^2 - d k^2
+                \end{pmatrix} \vec{\chi}_0 = \sigma(k) \, \vec{\chi}_0,
+            \end{equation}
+            whose eigenvalues are the roots of a quadratic equation,
+            \begin{equation}
+                \sigma_{1,2} = \frac{\tau \pm \sqrt{\tau^2 - 4\Delta}}{2}, \label{eq:dispersion}
+            \end{equation}
+            where $\tau$ and $\Delta$ are the trace and the determinant of the matrix,
+            \begin{align}
+                \tau &= \frac{b-a}{a+b} - (a+b)^2 - (1+d) \, k^2, \label{eq:trace} \\
+                \Delta &= d k^4 + \left[ (a+b)^2 - d \, \frac{b-a}{a+b} \right] k^2 + (a+b)^2. \label{eq:det}
+            \end{align}
+
+            A perturbation grows if $\operatorname{Re}(\sigma) > 0$ and decays if $\operatorname{Re}(\sigma) < 0$, so a pattern can only form if $\operatorname{Re}(\sigma) > 0$ for some range of wavenumbers. The sign of $\Delta$ separates two cases. If $\Delta < 0$, the square root in~\eqref{eq:dispersion} is larger than $|\tau|$, so $\sigma_1 > 0$ for any $\tau$. If $\Delta > 0$, the real parts of both roots have the same sign as $\tau$, whether the roots are real or complex, so $\tau$ must be positive. All in all, a mode $k$ is unstable if
+            \begin{equation}
+                \Delta < 0 \qquad \text{or} \qquad \tau > 0. \label{eq:unstable}
+            \end{equation}
+            We recall that a Turing instability requires perturbations to be stable for $k^2 = 0$ and unstable for \emph{at least one} $k^2 \neq 0$. Let us study
+            each of this scenarios separately.
+            \paragraph{$k^2 = 0$ case}
+                In this case we want perturbations to be stable. Hence,
+                \begin{align}
+                    \Delta = {(a+b)}^2 > 0 \forall a, b, \text{thus we need }
+                    \tau = \frac{b-a}{b+a} - {(a+b)}^2 < 0 \longrightarrow \frac{b-a}{b+a} < {(a+b)}^2.
+                \end{align}
+            \paragraph{$k^2 \neq 0$}
+\subsection{Linear Theory on the Sphere}
+
+\section{Numerical Methods}
+\subsection{Icosphere}
+
+\subsection{Laplace-Beltrami Operator}
+
+\subsection{Numerical Integration}
+
+\subsection{Validation}
+
+\section{Results}
+\subsection{Sphere}
+
+\subsection{Prolate Spheroid}
+
+\subsection{Growth of the Sphere}
+
+\section{Conclusions}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
