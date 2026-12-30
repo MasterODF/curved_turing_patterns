@@ -7,7 +7,3 @@ The surface is an icosphere obtained by subdividing an icosahedron. The Laplace-
 ## Usage
 
 Everything is in `Simulator.ipynb`. It needs NumPy, SciPy, NetworkX and Matplotlib.
-
-## Work in progress
-
-Validation of the eigenvalues of the discrete operator, patterns on prolate spheroids, and patterns on a slowly growing sphere.
